@@ -74,12 +74,11 @@ func status(inv *Invoice) string {
 	return "🔒 In escrow"
 }
 
-func bar(done, total int64) string {
-	const width = 20
+func bar(done, total int64, width int) string {
 	if total <= 0 {
 		return strings.Repeat("░", width)
 	}
-	n := int(done * width / total)
+	n := int(done * int64(width) / total)
 	return strings.Repeat("█", n) + strings.Repeat("░", width-n)
 }
 
@@ -145,7 +144,7 @@ func renderHome() string {
 			inv := v.(*Invoice)
 			b.WriteString("| " + link(strconv.Itoa(inv.ID), "invoice/"+strconv.Itoa(inv.ID)) +
 				" | " + esc(inv.Title) + " | " + status(inv) + " | " + gnot(inv.Total) +
-				" | `" + bar(paidOut(inv), inv.Total) + "` |\n")
+				" | `" + bar(paidOut(inv), inv.Total, 10) + "` |\n")
 			shown++
 			return shown >= 10
 		})
@@ -230,7 +229,7 @@ func renderInvoice(inv *Invoice) string {
 	} else {
 		b.WriteString("| Delivery deadline | " + strconv.FormatInt(inv.TermDays, 10) + " days after funding |\n")
 	}
-	b.WriteString("\n`" + bar(paidOut(inv), inv.Total) + "` ")
+	b.WriteString("\n`" + bar(paidOut(inv), inv.Total, 20) + "` ")
 	pct := int64(0)
 	if inv.Total > 0 {
 		pct = paidOut(inv) * 100 / inv.Total
