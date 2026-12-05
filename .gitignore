@@ -1,0 +1,7 @@
+*.key
+*.mnemonic
+*secret*
+keyhome/
+.env
+node_modules/
+deploy-stage/
