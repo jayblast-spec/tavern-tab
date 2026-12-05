@@ -8,7 +8,7 @@ Every invoice is also a web page. Open the realm in gnoweb and you see the total
 
 ![Tavern Tab home page in gnoweb](docs/home.png)
 
-> The screenshots in this repo come from a local `gnodev` devnet. The testnet link is in the Deployment section below.
+> The screenshots show the realm on the Onyx testnet. The live link and transaction hashes are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Why this exists
 
@@ -100,7 +100,13 @@ gnokey query vm/qrender -data "gno.land/r/<deployer>/tavernescrow:invoice/1" \
 
 ## Deployment
 
-Testnet: Onyx (`onyx-1`). Realm path and gnoweb link: see [DEPLOYMENT.md](DEPLOYMENT.md).
+Live on the Onyx testnet (`onyx-1`):
+
+- Realm: `gno.land/r/g1yjtsmyjdnj0hfnmp5hzdfn3n6y5qc8dndrj3s6/tavernescrow`
+- gnoweb: https://onyx.testnets.gno.land/r/g1yjtsmyjdnj0hfnmp5hzdfn3n6y5qc8dndrj3s6/tavernescrow
+- Deploy transaction: `Owpemtm8yMRIFx9OWXXTmZvUSqAHBMvA4xdtopzEMd4=` (block 1648429)
+
+Transaction hashes for the sample invoice and more network detail are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Develop
 
